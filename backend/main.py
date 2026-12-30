@@ -32,7 +32,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500/frontend/"],  # Development only
+    allow_origins=["https://vercel.com/fantasy-designer/to-doapp/91jeDyxJ8aUzFxUQvsGYmGGDCVbL"],  # Development only
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
