@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AUTHENTICATION -->
+    <section id="auth-section" class="auth-container">
+        <div class="auth-card">
+
+            <h1 class="logo">TaskFlow<span>.</span></h1>
+            <p class="subtitle">Organize your work. Own your day.</p>
+
+            <div class="auth-tabs">
+                <button id="login-tab" class="tab active">Login</button>
+                <button id="signup-tab" class="tab">Sign Up</button>
+            </div>
+
+            <!-- LOGIN -->
+            <form id="login-form">
+                <label>Username</label>
+                <input id="login-username" type="text" placeholder="Enter username" required>
+
+                <label>Password</label>
+                <input id="login-password" type="password" placeholder="Enter password" required>
+
+                <button type="submit" class="primary-btn">Login</button>
+            </form>
+
+            <!-- SIGNUP -->
+            <form id="signup-form" class="hidden">
+
+                <label>First Name</label>
+                <input id="firstname" type="text" required>
+
+                <label>Last Name</label>
+                <input id="lastname" type="text" required>
+
+                <label>Username</label>
+                <input id="signup-username" type="text" required>
+
+                <label>Email</label>
+                <input id="email" type="email" required>
+
+                <label>Password</label>
+                <input id="signup-password" type="password" required>
+
+                <button type="submit" class="primary-btn">Create Account</button>
+            </form>
+
+            <p id="auth-message" class="message"></p>
+        </div>
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="app-section" class="hidden">
+
+        <nav class="navbar">
+
+            <h2 class="logo">TaskFlow<span>.</span></h2>
+
+            <div class="nav-right">
+
+                <button id="profile-btn" class="profile-nav">
+                    <img id="nav-avatar" src="" alt="Profile">
+                    <span>My Profile</span>
+                </button>
+
+                <button id="logout-btn" class="logout-btn">Logout</button>
+
+            </div>
+
+        </nav>
+
+
+        <main class="dashboard">
+
+            <div class="welcome">
+
+                <div>
+                    <h1>My Tasks</h1>
+                    <p>Manage your daily activities.</p>
+                </div>
+
+                <div class="task-count">
+                    <span id="total-count">0</span>
+                    <small>Total Tasks</small>
+                </div>
+
+            </div>
+
+
+            <!-- ADD TODO -->
+            <form id="todo-form" class="add-task">
+
+                <input
+                    id="todo-input"
+                    type="text"
+                    placeholder="What needs to be done?"
+                    required
+                >
+
+                <button type="submit" class="primary-btn">
+                    + Add Task
+                </button>
+
+            </form>
+
+
+            <!-- FILTERS -->
+            <div class="filters">
+
+                <button class="filter active" data-filter="all">All</button>
+
+                <button class="filter" data-filter="pending">
+                    Pending
+                </button>
+
+                <button class="filter" data-filter="completed">
+                    Completed
+                </button>
+
+            </div>
+
+
+            <!-- TODO LIST -->
+            <div id="todo-list" class="todo-list"></div>
+
+            <p id="todo-message" class="message"></p>
+
+        </main>
+
+    </section>
+
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button id="close-profile" class="close-btn">×</button>
+
+            <h2>My Profile</h2>
+
+            <!-- PROFILE IMAGE -->
+            <div class="profile-image-section">
+
+                <img id="profile-preview" src="" alt="Profile Image">
+
+                <label for="profile-file" class="change-photo">
+                    Change Photo
+                </label>
+
+                <input
+                    type="file"
+                    id="profile-file"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <button id="upload-btn" class="primary-btn" disabled>
+                    Upload Image
+                </button>
+
+                <p id="upload-message" class="message"></p>
+
+            </div>
+
+
+            <!-- USER DETAILS -->
+            <div id="profile-details">
+
+                <p>Loading profile...</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
