@@ -1,5 +1,5 @@
 from fastapi import Depends, HTTPException, Header
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 from datetime import datetime, timedelta, timezone
 from jose import jwt
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -17,17 +17,60 @@ class TodoModel(BaseModel):
     message: str | None = None
     completed: bool | None = None
 
+
 class SignUpModel(BaseModel):
-    firstname : str
-    lastname : str
-    username : str
-    password : str
-    email : EmailStr
+    firstname: str = Field(
+        ...,
+        min_length=2,
+        max_length=50,
+        pattern=r"^[a-zA-Z]+$"
+    )
+
+    lastname: str = Field(
+        ...,
+        min_length=2,
+        max_length=50,
+        pattern=r"^[a-zA-Z]+$"
+    )
+
+    username: str = Field(
+        ...,
+        min_length=5,
+        max_length=30,
+        pattern=r"^[a-zA-Z0-9_]+$"
+    )
+
+    password: str = Field(
+        ...,
+        min_length=8,
+        max_length=128
+    )
+
+    email: EmailStr
+
+    @field_validator("firstname", "lastname")
+    @classmethod
+    def capitalize_name(cls, value):
+        return value.strip().capitalize()
+
+    model_config = ConfigDict(str_strip_whitespace=True)
 
 
 class LoginModel(BaseModel):
-    username : str
-    password : str
+    username: str = Field(
+            ...,
+            min_length=5,
+            max_length=30,
+            pattern=r"^[a-zA-Z0-9_]+$"
+        )
+    
+    password: str = Field(
+            ...,
+            min_length=8,
+            max_length=128
+        )
+
+
 
 
 def create_token(data : dict):

@@ -18,8 +18,8 @@ logout*
 import os
 import shutil
 
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
-
+from fastapi import Depends, FastAPI, File, HTTPException, UploadFile, status
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from database import Base, engine, SessionLocal, ToDo, User
@@ -32,7 +32,8 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://to-doapp-beta-ten.vercel.app"],  # Development only
+    allow_origins=["https://to-doapp-beta-ten.vercel.app",
+                   "http://127.0.0.1:5500"],  # Development only
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -53,23 +54,57 @@ def get_db():
 
 # Authentication
 
-@app.post("/signup")
+@app.post("/signup", status_code=status.HTTP_201_CREATED)
 def signup(data : SignUpModel, db : Session = Depends(get_db)):
-    user_data = db.query(User).filter(User.username == data.username).first()
-    if user_data :
-        raise HTTPException(400, detail="User already exists")
-    
-    data.password = hash_password(data.password)
-    userdata = User(**data.model_dump())
-    
-    db.add(userdata)
-    db.commit()
-    db.refresh(userdata)
 
-    return {
-        "status" : "user created!!",
-        "user" : userdata.username
-    }
+    try:
+        user_data = db.query(User).filter(User.username == data.username).first()
+        if user_data :
+            raise HTTPException(
+    status_code=409,
+    detail="Username already exists"
+)
+        
+        hashed_password = hash_password(data.password)
+        user_dict = data.model_dump(exclude={"password"})
+        user_dict["password"] = hashed_password
+        # data.password = hash_password(data.password)
+        userdata = User(**user_dict)
+        
+        db.add(userdata)
+        db.commit()
+        db.refresh(userdata)
+
+        return {
+            "status": "success",
+            "message": "User created successfully",
+            "user": userdata.username
+        }
+    except HTTPException:
+        raise
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Username already exists"
+        )
+
+    except SQLAlchemyError:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Database error occurred"
+        )
+
+    except Exception:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Internal server error"
+        )
+
+
 
 
 @app.post("/login")

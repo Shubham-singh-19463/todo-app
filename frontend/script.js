@@ -1,5 +1,6 @@
 
 const API_URL = "https://taskflow-api-yues.onrender.com";
+// const API_URL = "http://127.0.0.1:8000";
 
 let todos = [];
 let currentFilter = "all";
@@ -29,6 +30,7 @@ const todoList = document.getElementById("todo-list");
 // API REQUEST FUNCTION
 // ===========================
 
+
 async function apiRequest(endpoint, options = {}) {
 
     const token = localStorage.getItem("token");
@@ -37,29 +39,46 @@ async function apiRequest(endpoint, options = {}) {
         ...options.headers
     };
 
-    // Add JWT token
     if (token) {
         headers["Authorization"] = `Bearer ${token}`;
     }
 
-    // JSON request content type
     if (!(options.body instanceof FormData) && options.body !== undefined) {
         headers["Content-Type"] = "application/json";
     }
 
-    const response = await fetch(API_URL + endpoint, {
-        ...options,
-        headers
-    });
+    let response;
+
+    try {
+        response = await fetch(API_URL + endpoint, {
+            ...options,
+            headers
+        });
+    } catch (error) {
+        throw new Error("Unable to connect to server. Please try again.");
+    }
 
     const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-        throw new Error(result.detail || "Something went wrong");
+
+        // Pydantic validation errors
+        if (Array.isArray(result.detail)) {
+            const messages = result.detail.map(
+                error => `${error.loc.at(-1)}: ${error.msg}`
+            );
+
+            throw new Error(messages.join(", "));
+        }
+
+        throw new Error(
+            result.detail || "Something went wrong"
+        );
     }
 
     return result;
 }
+
 
 
 // ===========================
@@ -94,38 +113,43 @@ signupTab.addEventListener("click", () => {
 // SIGNUP
 // ===========================
 
+
 signupForm.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
     const data = {
-        firstname: document.getElementById("firstname").value,
-        lastname: document.getElementById("lastname").value,
-        username: document.getElementById("signup-username").value,
-        email: document.getElementById("email").value,
+        firstname: document.getElementById("firstname").value.trim(),
+        lastname: document.getElementById("lastname").value.trim(),
+        username: document.getElementById("signup-username").value.trim(),
+        email: document.getElementById("email").value.trim(),
         password: document.getElementById("signup-password").value
     };
 
     try {
 
-        await apiRequest("/signup", {
+        const result = await apiRequest("/signup", {
             method: "POST",
             body: JSON.stringify(data)
         });
 
         authMessage.style.color = "green";
-        authMessage.textContent = "Account created successfully!";
+        authMessage.textContent = result.message;
 
         signupForm.reset();
 
-        setTimeout(() => loginTab.click(), 1000);
+        setTimeout(() => {
+            loginTab.click();
+        }, 1000);
 
     } catch (error) {
 
         authMessage.style.color = "red";
         authMessage.textContent = error.message;
+
     }
 });
+
 
 
 // ===========================
