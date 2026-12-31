@@ -32,11 +32,11 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://vercel.com/fantasy-designer/to-doapp/91jeDyxJ8aUzFxUQvsGYmGGDCVbL"],  # Development only
+    allow_origins=["https://your-todo-app.vercel.app"],  # Development only
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
-)
+) 
 
 Base.metadata.create_all(bind=engine)
 
