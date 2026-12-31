@@ -26,7 +26,7 @@ from database import Base, engine, SessionLocal, ToDo, User
 from fastapi.middleware.cors import CORSMiddleware
 from pymodels import LoginModel, TodoModel, SignUpModel, create_token, decode_token, hash_password, verify_password
 
-
+URL = "http://127.0.0.1:8000/files/"
 
 app = FastAPI()
 
@@ -242,7 +242,7 @@ def my_profile(user = Depends(decode_token), db : Session = Depends(get_db)):
             "username" : user_details.username,
             "email" : user_details.email,
             "account_creation" : user_details.acc_created,
-            "profile_image" : f"http://127.0.0.1:8000/files/{user_details.profile_image}"
+            "profile_image" : f"{URL}{user_details.profile_image}"
         }
     }
 
