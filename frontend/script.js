@@ -164,6 +164,7 @@ function togglePassword(inputId, icon) {
     }
 }
 
+
 // ===========================
 // LOGIN
 // ===========================
@@ -172,10 +173,20 @@ loginForm.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
+    const identifier = document.getElementById("login-username").value.trim();
+
     const data = {
-        username: document.getElementById("login-username").value,
+        username: null,
+        email: null,
         password: document.getElementById("login-password").value
     };
+
+    // Check whether the input is an email or username
+    if (identifier.includes("@")) {
+        data.email = identifier;
+    } else {
+        data.username = identifier;
+    }
 
     try {
 
@@ -194,8 +205,10 @@ loginForm.addEventListener("submit", async (e) => {
 
         authMessage.style.color = "red";
         authMessage.textContent = error.message;
+
     }
 });
+
 
 
 // ===========================

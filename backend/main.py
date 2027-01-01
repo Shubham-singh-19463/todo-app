@@ -22,7 +22,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, UploadFile, status
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
-from database import Base, engine, SessionLocal, ToDo, User
+from database import ToDo, User, get_db
 from fastapi.middleware.cors import CORSMiddleware
 from pymodels import LoginModel, TodoModel, SignUpModel, create_token, decode_token, hash_password, verify_password
 
@@ -39,15 +39,7 @@ app.add_middleware(
     allow_headers=["*"],
 ) 
 
-Base.metadata.create_all(bind=engine)
 
-def get_db():
-    db = SessionLocal()
-
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 
@@ -109,14 +101,22 @@ def signup(data : SignUpModel, db : Session = Depends(get_db)):
 
 @app.post("/login")
 def login_user(data : LoginModel, db : Session = Depends(get_db)):
-    user_record = db.query(User).filter(data.username == User.username).first()
-    if user_record == None:
-        raise HTTPException(401, "Invalid username or password")
+
+    user_record = None
+
+    if data.username:
+        user_record = db.query(User).filter(User.username == data.username).first()
+
+    if data.email:
+        user_record = db.query(User).filter(User.email == data.email).first()
+
+    if user_record is None:
+        raise HTTPException(401, "Invalid username or email")
 
     check_pass = verify_password(data.password, user_record.password)
     
     if not check_pass:
-        raise HTTPException(401, "Invalid  or password")
+        raise HTTPException(401, "Invalid password")
 
     token = create_token({
         "sub" : str(user_record.id)
@@ -128,6 +128,72 @@ def login_user(data : LoginModel, db : Session = Depends(get_db)):
 
 
 
+
+
+def create_uploads():
+    os.makedirs("uploads", exist_ok=True)
+create_uploads()
+
+app.mount(
+    "/files",
+    StaticFiles(directory="uploads"),
+    name="files"
+)
+
+@app.post("/upload")
+def upload_profile(
+    file: UploadFile = File(...),
+    user = Depends(decode_token),
+    db: Session = Depends(get_db)
+):
+    if not os.path.exists("uploads"):
+        create_uploads()
+    user_record = db.get(User, user)
+
+    if not user_record:
+        raise HTTPException(404, "User not found")
+    
+    # Validate file type
+    if file.content_type not in ["image/jpeg", "image/png", "image/webp"]:
+        raise HTTPException(400, "Only image files allowed")
+
+    file.filename = str(user) + "." + file.filename.split(".")[1]
+
+    try:
+        with open("uploads/" + file.filename, "wb") as f:
+            shutil.copyfileobj(file.file, f)
+
+        user_record.profile_image = file.filename
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise HTTPException(500, "Upload failed")
+
+    return {
+        "status":"uploaded!!!",
+        "file":file.filename}
+
+URL = "https://taskflow-api-yues.onrender.com/files/"
+@app.get("/profile")
+def my_profile(user = Depends(decode_token), db : Session = Depends(get_db)):
+    user_details = db.get(User,user)
+
+    if user_details is None:
+        raise HTTPException(status_code=404, detail="User Not found")
+
+    return {
+        "status" : "success",
+        "user_details" : {
+            "id" : user_details.id,
+            "firstname" : user_details.firstname,
+            "lastname" : user_details.lastname,
+            "username" : user_details.username,
+            "email" : user_details.email,
+            "account_creation" : user_details.acc_created,
+            "profile_image" : f"{URL}{user_details.profile_image}"
+        }
+    }
 
 
 
@@ -216,70 +282,5 @@ def update_todo(id : int, data : TodoModel, user = Depends(decode_token), db : S
     return {"message":"updated!"}
 
 
-
-def create_uploads():
-    os.makedirs("uploads", exist_ok=True)
-create_uploads()
-
-app.mount(
-    "/files",
-    StaticFiles(directory="uploads"),
-    name="files"
-)
-
-@app.post("/upload")
-def upload_profile(
-    file: UploadFile = File(...),
-    user = Depends(decode_token),
-    db: Session = Depends(get_db)
-):
-    if not os.path.exists("uploads"):
-        create_uploads()
-    user_record = db.get(User, user)
-
-    if not user_record:
-        raise HTTPException(404, "User not found")
-    
-    # Validate file type
-    if file.content_type not in ["image/jpeg", "image/png", "image/webp"]:
-        raise HTTPException(400, "Only image files allowed")
-
-    file.filename = str(user) + "." + file.filename.split(".")[1]
-
-    try:
-        with open("uploads/" + file.filename, "wb") as f:
-            shutil.copyfileobj(file.file, f)
-
-        user_record.profile_image = file.filename
-        db.commit()
-
-    except Exception:
-        db.rollback()
-        raise HTTPException(500, "Upload failed")
-
-    return {
-        "status":"uploaded!!!",
-        "file":file.filename}
-
-URL = "https://taskflow-api-yues.onrender.com/files/"
-@app.get("/profile")
-def my_profile(user = Depends(decode_token), db : Session = Depends(get_db)):
-    user_details = db.get(User,user)
-
-    if user_details is None:
-        raise HTTPException(status_code=404, detail="User Not found")
-
-    return {
-        "status" : "success",
-        "user_details" : {
-            "id" : user_details.id,
-            "firstname" : user_details.firstname,
-            "lastname" : user_details.lastname,
-            "username" : user_details.username,
-            "email" : user_details.email,
-            "account_creation" : user_details.acc_created,
-            "profile_image" : f"{URL}{user_details.profile_image}"
-        }
-    }
 
 

@@ -19,12 +19,14 @@
         </div>
 
         <!-- LOGIN -->
+        <!-- LOGIN -->
         <form id="login-form">
-          <label>Username</label>
+          <label>Username or Email</label>
           <input
             id="login-username"
             type="text"
-            placeholder="Enter username"
+            placeholder="Enter username or email"
+            autocomplete="username"
             required
           />
 
@@ -33,7 +35,8 @@
             <input
               id="login-password"
               type="password"
-              placeholder="Enter password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
               required
             />
             <span

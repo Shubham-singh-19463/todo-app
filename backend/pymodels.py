@@ -57,18 +57,9 @@ class SignUpModel(BaseModel):
 
 
 class LoginModel(BaseModel):
-    username: str = Field(
-            ...,
-            min_length=5,
-            max_length=30,
-            pattern=r"^[a-zA-Z0-9_]+$"
-        )
-    
-    password: str = Field(
-            ...,
-            min_length=8,
-            max_length=128
-        )
+    username: str | None = None
+    email: EmailStr | None = None
+    password: str = Field(..., min_length=8, max_length=128)
 
 
 

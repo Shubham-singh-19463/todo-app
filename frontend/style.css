@@ -144,6 +144,56 @@ input:focus {
 }
 
 
+
+/* LOGIN FORM */
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#login-form label {
+    margin-top: 15px;
+}
+
+#login-form input {
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#login-form input:focus {
+    border-color: #6658e8;
+    box-shadow: 0 0 0 3px rgba(102, 88, 232, 0.10);
+}
+
+#login-form .primary-btn {
+    margin-top: 25px;
+    transition: background 0.2s ease;
+}
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    padding-right: 45px;
+    box-sizing: border-box;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
+    font-size: 18px;
+}
+
+
+
 /* NAVBAR */
 
 .navbar {
