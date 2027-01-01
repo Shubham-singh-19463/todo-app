@@ -114,7 +114,7 @@ def login_user(data : LoginModel, db : Session = Depends(get_db)):
         raise HTTPException(401, "Invalid username or password")
 
     check_pass = verify_password(data.password, user_record.password)
-    print(check_pass)
+    
     if not check_pass:
         raise HTTPException(401, "Invalid  or password")
 
@@ -134,7 +134,7 @@ def login_user(data : LoginModel, db : Session = Depends(get_db)):
 @app.post("/todo")
 def create_todo(data : TodoModel, user = Depends(decode_token), db : Session = Depends(get_db)):
     
-    print(user)
+    
     todo = ToDo(title=data.message,user_id=user, completed=data.completed)
 
     db.add(todo)
@@ -152,7 +152,7 @@ def get_todo(id : int, user = Depends(decode_token), db : Session = Depends(get_
     
     data = db.query(ToDo).filter(ToDo.id == id, ToDo.user_id == user).first()
     # data = db.get(ToDo, id)
-    print(data)
+    
     if not data:
         raise HTTPException(status_code=404, detail="Todo not found")
 
