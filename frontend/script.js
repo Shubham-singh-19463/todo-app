@@ -1,6 +1,8 @@
 
-const API_URL = "https://taskflow-api-yues.onrender.com";
-// const API_URL = "http://127.0.0.1:8000";
+const API_URL = window.location.hostname === "127.0.0.1" ||
+                window.location.hostname === "localhost"
+    ? "http://127.0.0.1:8000"
+    : "https://taskflow-api-yues.onrender.com";
 
 let todos = [];
 let currentFilter = "all";
@@ -150,7 +152,17 @@ signupForm.addEventListener("submit", async (e) => {
     }
 });
 
+function togglePassword(inputId, icon) {
+    const passwordInput = document.getElementById(inputId);
 
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        icon.textContent = "🙈";
+    } else {
+        passwordInput.type = "password";
+        icon.textContent = "👁";
+    }
+}
 
 // ===========================
 // LOGIN

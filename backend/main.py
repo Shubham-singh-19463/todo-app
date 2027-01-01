@@ -26,7 +26,7 @@ from database import Base, engine, SessionLocal, ToDo, User
 from fastapi.middleware.cors import CORSMiddleware
 from pymodels import LoginModel, TodoModel, SignUpModel, create_token, decode_token, hash_password, verify_password
 
-URL = "https://taskflow-api-yues.onrender.com/files/"
+
 
 app = FastAPI()
 
@@ -216,6 +216,7 @@ def update_todo(id : int, data : TodoModel, user = Depends(decode_token), db : S
     return {"message":"updated!"}
 
 
+
 def create_uploads():
     os.makedirs("uploads", exist_ok=True)
 create_uploads()
@@ -260,7 +261,7 @@ def upload_profile(
         "status":"uploaded!!!",
         "file":file.filename}
 
-
+URL = "https://taskflow-api-yues.onrender.com/files/"
 @app.get("/profile")
 def my_profile(user = Depends(decode_token), db : Session = Depends(get_db)):
     user_details = db.get(User,user)

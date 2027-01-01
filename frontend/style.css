@@ -122,6 +122,28 @@ input:focus {
 }
 
 
+/* PASSWORD SHOW/HIDE */
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
+    font-size: 18px;
+}
+
+
 /* NAVBAR */
 
 .navbar {
