@@ -54,7 +54,6 @@ TaskFlow is a web-based task management application that helps users organize an
 | CSS | Styling and layout |
 | JavaScript | Frontend functionality |
 | JWT | Authentication |
-| Argon2 | Password hashing |
 | Render | Backend deployment |
 | Vercel | Frontend deployment |
 | Git & GitHub | Version control |
@@ -68,53 +67,6 @@ TaskFlow follows a client-server architecture.
 3. **Database:** SQLite stores user information and tasks.
 4. **Authentication:** JWT tokens are used to protect user-specific resources.
 
-## 🚀 Run Locally
-
-### 1. Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd todo-app
-```
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Activate it:
-
-**Windows:**
-```bash
-venv\Scripts\activate
-```
-
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the Backend
-
-```bash
-uvicorn main:app --reload
-```
-
-Backend will run at:
-
-`http://127.0.0.1:8000`
-
-API Documentation:
-
-`http://127.0.0.1:8000/docs`
-
-### 5. Run the Frontend
-
-Open the frontend folder using VS Code Live Server.
-
-Make sure the frontend API URL is configured for your local backend.
 
 ## 🔒 Security
 
@@ -130,7 +82,6 @@ While building TaskFlow, I gained practical experience with:
 - Building REST APIs using FastAPI.
 - Implementing user authentication and authorization.
 - Working with JWT tokens.
-- Password hashing using Argon2.
 - Database operations using SQLite and SQLAlchemy.
 - Connecting frontend JavaScript with backend APIs.
 - Handling file uploads and profile images.
