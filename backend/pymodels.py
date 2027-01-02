@@ -57,8 +57,8 @@ class SignUpModel(BaseModel):
 
 
 class LoginModel(BaseModel):
-    username: str = Field(
-            ...,
+    username: str | None = Field(
+            None,
             min_length=5,
             max_length=30,
             pattern=r"^[a-zA-Z0-9_]+$"

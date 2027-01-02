@@ -1,208 +1,162 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TaskFlow</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <!-- AUTHENTICATION -->
-    <section id="auth-section" class="auth-container">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6558e8" />
+  <title>TaskFlow — Your personal workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-shell" id="authView">
+    <section class="auth-visual">
+      <div class="brand brand-light"><span class="brand-mark">T</span> TaskFlow</div>
+      <div class="visual-copy">
+        <span class="eyebrow">MAKE SPACE FOR WHAT MATTERS</span>
+        <h1>Less clutter.<br><em>More progress.</em></h1>
+        <p>A calmer way to organise your day, keep your focus, and get things done.</p>
+      </div>
+      <div class="visual-bottom"><span class="visual-dot"></span> Your personal productivity space</div>
+      <div class="visual-orb orb-one"></div><div class="visual-orb orb-two"></div>
+    </section>
+
+    <main class="auth-panel">
+      <button class="theme-toggle auth-theme" id="authThemeBtn" aria-label="Toggle theme">☾</button>
       <div class="auth-card">
-        <h1 class="logo">TaskFlow<span>.</span></h1>
-        <p class="subtitle">Organize your work. Own your day.</p>
-
-        <div class="auth-tabs">
-          <button id="login-tab" class="tab active">Login</button>
-          <button id="signup-tab" class="tab">Sign Up</button>
+        <div class="brand mobile-brand"><span class="brand-mark">T</span> TaskFlow</div>
+        <div class="auth-heading">
+          <span class="eyebrow" id="authEyebrow">WELCOME BACK</span>
+          <h2 id="authTitle">Sign in to TaskFlow</h2>
+          <p id="authSubtitle">Your next productive day starts here.</p>
         </div>
 
-        <!-- LOGIN -->
-        <!-- LOGIN -->
-        <form id="login-form">
-          <label>Username or Email</label>
-          <input
-            id="login-username"
-            type="text"
-            placeholder="Enter username or email"
-            autocomplete="username"
-            required
-          />
-
-          <label>Password</label>
-          <div class="password-container">
-            <input
-              id="login-password"
-              type="password"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              required
-            />
-            <span
-              class="toggle-password"
-              onclick="togglePassword('login-password', this)"
-            >
-              👁
-            </span>
+        <form id="loginForm" class="auth-form">
+          <label for="loginUsername">Username</label>
+          <div class="input-wrap">
+            <input id="loginUsername" name="username" autocomplete="username" placeholder="Enter your username" required minlength="5" />
+            <button type="button" class="clear-btn" data-clear="loginUsername" aria-label="Clear username">×</button>
           </div>
-
-          <button type="submit" class="primary-btn">Login</button>
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="visibility-btn" data-toggle-password="loginPassword" aria-label="Show password">Show</button>
+            <button type="button" class="clear-btn" data-clear="loginPassword" aria-label="Clear password">×</button>
+          </div>
+          <button class="primary-btn full-btn" type="submit">Sign in <span>→</span></button>
+          <p class="form-message" id="loginMessage" aria-live="polite"></p>
         </form>
 
-        <!-- SIGNUP -->
-        <form id="signup-form" class="hidden">
-          <label>First Name</label>
-          <input
-            type="text"
-            id="firstname"
-            required
-            minlength="2"
-            maxlength="50"
-            pattern="[a-zA-Z]+"
-            title="Only letters are allowed"
-          />
-
-          <label>Last Name</label>
-          <input
-            type="text"
-            id="lastname"
-            required
-            minlength="2"
-            maxlength="50"
-            pattern="[a-zA-Z]+"
-            title="Only letters are allowed"
-          />
-
-          <label>Username</label>
-          <input
-            type="text"
-            id="signup-username"
-            required
-            minlength="5"
-            maxlength="30"
-            pattern="[a-zA-Z0-9_]+"
-            title="Only letters, numbers and underscores are allowed"
-          />
-
-          <label>Email</label>
-          <input type="email" id="email" required maxlength="255" />
-
-          <label>Password</label>
-          <div class="password-container">
-            <input
-              type="password"
-              id="signup-password"
-              required
-              minlength="8"
-              maxlength="128"
-              autocomplete="new-password"
-            />
-            <span
-              class="toggle-password"
-              onclick="togglePassword('signup-password', this)"
-            >
-              👁
-            </span>
+        <form id="signupForm" class="auth-form hidden">
+          <div class="form-grid">
+            <div><label for="signupFirstname">First name</label><div class="input-wrap"><input id="signupFirstname" required minlength="2" maxlength="50" placeholder="First name"><button type="button" class="clear-btn" data-clear="signupFirstname">×</button></div></div>
+            <div><label for="signupLastname">Last name</label><div class="input-wrap"><input id="signupLastname" required minlength="2" maxlength="50" placeholder="Last name"><button type="button" class="clear-btn" data-clear="signupLastname">×</button></div></div>
           </div>
-
-          <button type="submit" class="primary-btn">Create Account</button>
+          <label for="signupUsername">Username</label>
+          <div class="input-wrap"><input id="signupUsername" required minlength="5" maxlength="30" pattern="[A-Za-z0-9_]+" placeholder="Choose a username"><button type="button" class="clear-btn" data-clear="signupUsername">×</button></div>
+          <label for="signupEmail">Email</label>
+          <div class="input-wrap"><input id="signupEmail" type="email" required placeholder="you@example.com"><button type="button" class="clear-btn" data-clear="signupEmail">×</button></div>
+          <label for="signupPassword">Password</label>
+          <div class="input-wrap"><input id="signupPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="visibility-btn" data-toggle-password="signupPassword">Show</button><button type="button" class="clear-btn" data-clear="signupPassword">×</button></div>
+          <button class="primary-btn full-btn" type="submit">Create account <span>→</span></button>
+          <p class="form-message" id="signupMessage" aria-live="polite"></p>
         </form>
 
-        <p id="auth-message" class="message"></p>
+        <p class="auth-switch" id="authSwitch">New to TaskFlow? <button type="button" id="showSignup">Create an account</button></p>
+        <p class="auth-switch hidden" id="backToLogin">Already have an account? <button type="button" id="showLogin">Sign in</button></p>
       </div>
-    </section>
+      <p class="auth-footer">A little progress each day adds up.</p>
+    </main>
+  </div>
 
-    <!-- DASHBOARD -->
-    <section id="app-section" class="hidden">
-      <nav class="navbar">
-        <h2 class="logo">TaskFlow<span>.</span></h2>
-
-        <div class="nav-right">
-          <button id="profile-btn" class="profile-nav">
-            <img id="nav-avatar" src="" alt="Profile" />
-            <span>My Profile</span>
-          </button>
-
-          <button id="logout-btn" class="logout-btn">Logout</button>
-        </div>
+  <div class="app-shell hidden" id="appView">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="#" data-page="dashboard"><span class="brand-mark">T</span> TaskFlow</a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> My tasks</button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◎</span> My profile</button>
       </nav>
-
-      <main class="dashboard">
-        <div class="welcome">
-          <div>
-            <h1>My Tasks</h1>
-            <p>Manage your daily activities.</p>
-          </div>
-
-          <div class="task-count">
-            <span id="total-count">0</span>
-            <small>Total Tasks</small>
-          </div>
-        </div>
-
-        <!-- ADD TODO -->
-        <form id="todo-form" class="add-task">
-          <input
-            id="todo-input"
-            type="text"
-            placeholder="What needs to be done?"
-            required
-          />
-
-          <button type="submit" class="primary-btn">+ Add Task</button>
-        </form>
-
-        <!-- FILTERS -->
-        <div class="filters">
-          <button class="filter active" data-filter="all">All</button>
-
-          <button class="filter" data-filter="pending">Pending</button>
-
-          <button class="filter" data-filter="completed">Completed</button>
-        </div>
-
-        <!-- TODO LIST -->
-        <div id="todo-list" class="todo-list"></div>
-
-        <p id="todo-message" class="message"></p>
-      </main>
-    </section>
-
-    <!-- PROFILE MODAL -->
-    <div id="profile-modal" class="modal hidden">
-      <div class="modal-content">
-        <button id="close-profile" class="close-btn">×</button>
-
-        <h2>My Profile</h2>
-
-        <!-- PROFILE IMAGE -->
-        <div class="profile-image-section">
-          <img id="profile-preview" src="" alt="Profile Image" />
-
-          <label for="profile-file" class="change-photo"> Change Photo </label>
-
-          <input
-            type="file"
-            id="profile-file"
-            accept="image/jpeg,image/png,image/webp"
-            hidden
-          />
-
-          <button id="upload-btn" class="primary-btn" disabled>
-            Upload Image
-          </button>
-
-          <p id="upload-message" class="message"></p>
-        </div>
-
-        <!-- USER DETAILS -->
-        <div id="profile-details">
-          <p>Loading profile...</p>
-        </div>
+      <div class="sidebar-bottom">
+        <div class="mini-tip"><span class="tip-icon">✦</span><strong>Keep going!</strong><p>Small steps create big results.</p></div>
+        <button class="nav-item logout-btn" id="logoutBtn"><span class="nav-icon">↪</span> Log out</button>
+        <div class="sidebar-user"><div class="avatar avatar-small" id="sideAvatar">T</div><div class="sidebar-user-text"><strong id="sideName">Your account</strong><span id="sideUsername">@username</span></div></div>
       </div>
-    </div>
+    </aside>
 
-    <script src="script.js"></script>
-  </body>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">My tasks</strong></div>
+        <div class="top-actions">
+          <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">☾</button>
+          <button class="top-avatar" id="topProfileBtn" aria-label="Open profile"><span id="topAvatar">T</span></button>
+        </div>
+      </header>
+
+      <section class="page-content" id="dashboardPage">
+        <div class="welcome-row">
+          <div><span class="eyebrow">YOUR WORKSPACE</span><h1>My tasks<span class="heading-period">.</span></h1><p>Keep your priorities clear and your momentum going.</p></div>
+          <div class="date-chip"><span>✧</span><span id="todayDate"></span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▤</span></div><strong id="totalCount">0</strong><small>Tasks in your workspace</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small>Tasks you have finished</small></article>
+          <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon orange">◷</span></div><strong id="pendingCount">0</strong><small>Still on your list</small></article>
+        </div>
+
+        <section class="tasks-panel">
+          <div class="panel-heading"><div><h2>All tasks</h2><p>Manage everything you need to get done.</p></div><button class="primary-btn add-task-btn" id="openAddBtn">＋ <span>New task</span></button></div>
+          <div class="task-toolbar">
+            <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your tasks..." autocomplete="off"><button class="clear-btn search-clear" id="clearSearchBtn" aria-label="Clear search">×</button></div>
+            <div class="toolbar-right"><select id="statusFilter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="pending">In progress</option><option value="completed">Completed</option></select><select id="sortOrder" aria-label="Sort tasks"><option value="asc">Oldest first</option><option value="desc">Newest first</option></select></div>
+          </div>
+          <div class="task-list" id="taskList"><div class="loading-state">Loading your tasks...</div></div>
+          <div class="pagination"><span id="pageInfo">Page 1</span><div class="page-controls"><button id="prevPage" aria-label="Previous page">←</button><div id="pageNumbers"></div><button id="nextPage" aria-label="Next page">→</button></div></div>
+        </section>
+      </section>
+
+      <section class="page-content hidden" id="profilePage">
+        <div class="welcome-row"><div><span class="eyebrow">ACCOUNT SETTINGS</span><h1>My profile<span class="heading-period">.</span></h1><p>Manage your personal details and profile picture.</p></div></div>
+        <div class="profile-layout">
+          <section class="profile-card profile-overview">
+            <div class="profile-cover"></div>
+            <div class="profile-avatar-wrap"><img id="profileImage" class="profile-avatar hidden" alt="Profile picture"><div class="avatar profile-avatar-fallback" id="profileAvatarFallback">T</div></div>
+            <h2 id="profileDisplayName">Your name</h2><p id="profileDisplayUsername">@username</p>
+            <div class="profile-divider"></div>
+            <div class="profile-detail"><span>Email address</span><strong id="profileEmail">—</strong></div>
+            <div class="profile-detail"><span>Member since</span><strong id="profileJoined">—</strong></div>
+          </section>
+          <section class="profile-card profile-edit-card">
+            <div class="profile-section-heading"><div><h2>Personal information</h2><p>Update the details associated with your account.</p></div><span class="edit-symbol">✎</span></div>
+            <form id="profileForm" class="profile-form">
+              <div class="form-grid"><div><label for="profileFirstname">First name</label><input id="profileFirstname" minlength="2" maxlength="50" required></div><div><label for="profileLastname">Last name</label><input id="profileLastname" minlength="2" maxlength="50" required></div></div>
+              <label for="profileUsername">Username</label><input id="profileUsername" minlength="5" maxlength="30" pattern="[A-Za-z0-9_]+" required>
+              <label for="profileEmailInput">Email address</label><input id="profileEmailInput" disabled>
+              <button class="primary-btn" type="submit">Save changes <span>→</span></button>
+              <p class="form-message" id="profileMessage" aria-live="polite"></p>
+            </form>
+            <div class="profile-divider"></div>
+            <div class="profile-section-heading"><div><h2>Profile picture</h2><p>Choose a JPG, PNG or WEBP image.</p></div></div>
+            <form id="uploadForm" class="upload-row"><label class="upload-button" for="profileFile">＋ Choose image</label><input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><span id="fileName">No image selected</span><button class="secondary-btn" type="submit">Upload</button></form>
+            <p class="form-message" id="uploadMessage" aria-live="polite"></p>
+          </section>
+        </div>
+      </section>
+      <footer class="main-footer">Made for focus. Built for progress. <span>TaskFlow</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="taskModal">
+    <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><span class="eyebrow" id="modalEyebrow">NEW TASK</span><h2 id="modalTitle">Add a task</h2></div><button class="modal-close" id="closeModalBtn" aria-label="Close">×</button></div>
+      <form id="taskForm"><label for="taskTitle">What needs to get done?</label><div class="input-wrap"><input id="taskTitle" maxlength="250" placeholder="e.g. Finish the database lesson" required><button type="button" class="clear-btn" data-clear="taskTitle">×</button></div><label class="check-line"><input type="checkbox" id="taskCompleted"> Mark as completed</label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelTaskBtn">Cancel</button><button class="primary-btn" type="submit" id="saveTaskBtn">Add task</button></div><p class="form-message" id="taskMessage" aria-live="polite"></p></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
 </html>
