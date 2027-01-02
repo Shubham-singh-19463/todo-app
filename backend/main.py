@@ -29,7 +29,9 @@ from pymodels import LoginModel, TodoModel, SignUpModel, UserForm, create_token,
 
 
 app = FastAPI(
-    
+    swagger_ui_parameters={
+        "persistAuthorization": True
+    }
 )
 
 app.add_middleware(
@@ -211,6 +213,13 @@ def profile_update(userform : UserForm, user = Depends(decode_token), db : Sessi
     if userform.lastname is not None:
         user_record.lastname = userform.lastname.title()
 
+    if userform.username is not None:
+        user_exist = db.query(User).filter(User.username == userform.username).first()
+        if user_exist:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Username already exists")
+        user_record.username = userform.username
+
+
     try:
         db.commit()
         db.refresh(user_record)
@@ -218,7 +227,8 @@ def profile_update(userform : UserForm, user = Depends(decode_token), db : Sessi
         return {
             "message": "Profile updated successfully",
             "firstname": user_record.firstname,
-            "lastname": user_record.lastname
+            "lastname": user_record.lastname,
+            "username": user_record.username
         }
 
     except Exception:

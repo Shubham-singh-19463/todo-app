@@ -57,15 +57,25 @@ class SignUpModel(BaseModel):
 
 
 class LoginModel(BaseModel):
-    username: str | None = None
+    username: str = Field(
+            ...,
+            min_length=5,
+            max_length=30,
+            pattern=r"^[a-zA-Z0-9_]+$"
+        )
     email: EmailStr | None = None
     password: str = Field(..., min_length=8, max_length=128)
 
 
 class UserForm(BaseModel):
-    firstname: str | None = None
-    lastname: str | None = None
-    
+    firstname: str | None = Field(None, min_length=2, max_length=50)
+    lastname: str | None = Field(None, min_length=2, max_length=50)
+    username: str | None = Field(
+        None,
+        min_length=5,
+        max_length=30,
+        pattern=r"^[a-zA-Z0-9_]+$"
+    )
 
 
 def create_token(data : dict):
