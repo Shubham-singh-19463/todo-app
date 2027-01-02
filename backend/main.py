@@ -18,7 +18,7 @@ logout*
 import os
 import shutil
 
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile, status
+from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile, status
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
@@ -230,20 +230,29 @@ def get_todo(id : int, user = Depends(decode_token), db : Session = Depends(get_
 
     
 @app.get("/todos")
-def get_all_todo(user = Depends(decode_token), db : Session = Depends(get_db)):
+def get_all_todo(page : int = Query(1, ge=1), limit : int = Query(5, ge=1, le=10), order: str = Query("asc", pattern="^(asc|desc)$"), user = Depends(decode_token), db : Session = Depends(get_db)):
     
-    data = db.query(ToDo).filter(ToDo.user_id == user).all()
+    total = db.query(ToDo).filter(ToDo.user_id == user).count()
 
-    dataresponse = []
+    start = (page - 1) * limit
+    query = db.query(ToDo).filter(ToDo.user_id == user)
 
-    for value in data:
-        dataresponse.append({
-            "id": value.id,
-            "title": value.title,
-            "completed" : value.completed
-        })
+    if order == "desc":
+        query = query.order_by(ToDo.id.desc())
+    else:
+        query = query.order_by(ToDo.id.asc())
 
-    return dataresponse
+    
+    data = query.offset(start).limit(limit).all()
+
+
+    return {
+        "Total":total,
+        "page": page,
+        "limit": limit,
+        "order" : order,
+        "Todos":data
+        }
 
         
 
