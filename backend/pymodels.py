@@ -62,6 +62,10 @@ class LoginModel(BaseModel):
     password: str = Field(..., min_length=8, max_length=128)
 
 
+class UserForm(BaseModel):
+    firstname: str | None = None
+    lastname: str | None = None
+    
 
 
 def create_token(data : dict):

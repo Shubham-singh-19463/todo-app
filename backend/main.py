@@ -24,11 +24,13 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from database import ToDo, User, get_db
 from fastapi.middleware.cors import CORSMiddleware
-from pymodels import LoginModel, TodoModel, SignUpModel, create_token, decode_token, hash_password, verify_password
+from pymodels import LoginModel, TodoModel, SignUpModel, UserForm, create_token, decode_token, hash_password, verify_password
 
 
 
-app = FastAPI()
+app = FastAPI(
+    
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -128,7 +130,7 @@ def login_user(data : LoginModel, db : Session = Depends(get_db)):
 
 
 
-
+# ------------ Profile section -----------------
 
 def create_uploads():
     os.makedirs("uploads", exist_ok=True)
@@ -195,6 +197,38 @@ def my_profile(user = Depends(decode_token), db : Session = Depends(get_db)):
         }
     }
 
+
+
+@app.post("/profile-update", status_code=201)
+def profile_update(userform : UserForm, user = Depends(decode_token), db : Session = Depends(get_db)):
+    user_record = db.query(User).filter(User.id == user).first()
+
+    if not user_record:
+        raise HTTPException(status_code=404, detail="User Not found")
+    
+    if userform.firstname is not None:
+        user_record.firstname = userform.firstname.title()
+    if userform.lastname is not None:
+        user_record.lastname = userform.lastname.title()
+
+    try:
+        db.commit()
+        db.refresh(user_record)
+
+        return {
+            "message": "Profile updated successfully",
+            "firstname": user_record.firstname,
+            "lastname": user_record.lastname
+        }
+
+    except Exception:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="Profile update failed"
+        )
+
+# ----------------- To do list section
 
 
 @app.post("/todo")
@@ -289,7 +323,5 @@ def update_todo(id : int, data : TodoModel, user = Depends(decode_token), db : S
     db.commit()
 
     return {"message":"updated!"}
-
-
 
 
